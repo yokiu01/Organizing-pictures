@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* iOS 시스템 색상 */
+:root {
+  /* iOS Colors */
+  --ios-blue: #007AFF;
+  --ios-green: #34C759;
+  --ios-red: #FF3B30;
+  --ios-yellow: #FFCC00;
+  --ios-orange: #FF9500;
+  --ios-purple: #AF52DE;
+  --ios-pink: #FF2D55;
+  --ios-teal: #5AC8FA;
+
+  /* iOS Gray Scale */
+  --ios-gray-1: #8E8E93;
+  --ios-gray-2: #AEAEB2;
+  --ios-gray-3: #C7C7CC;
+  --ios-gray-4: #D1D1D6;
+  --ios-gray-5: #E5E5EA;
+  --ios-gray-6: #F2F2F7;
+
+  /* Background */
+  --ios-bg-primary: #FFFFFF;
+  --ios-bg-secondary: #F2F2F7;
+  --ios-bg-tertiary: #FFFFFF;
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #1C1C1E;
+  background-color: var(--ios-bg-secondary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ios-bg-primary: #1C1C1E;
+    --ios-bg-secondary: #000000;
+    --ios-bg-tertiary: #2C2C2E;
+
+    --ios-gray-1: #8E8E93;
+    --ios-gray-2: #636366;
+    --ios-gray-3: #48484A;
+    --ios-gray-4: #3A3A3C;
+    --ios-gray-5: #2C2C2E;
+    --ios-gray-6: #1C1C1E;
+
+    color: #FFFFFF;
+    background-color: var(--ios-bg-secondary);
+  }
+}
+
+/* iOS 스타일 스크롤바 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ios-gray-3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ios-gray-2);
+}
+
+/* iOS 버튼 기본 스타일 */
+.ios-btn {
+  @apply px-4 py-2.5 rounded-xl font-medium transition-all duration-200;
+  @apply active:scale-95 active:opacity-80;
+}
+
+.ios-btn-primary {
+  @apply bg-[var(--ios-blue)] text-white hover:bg-blue-600;
+}
+
+.ios-btn-secondary {
+  @apply bg-[var(--ios-gray-5)] text-gray-900 dark:text-white hover:bg-[var(--ios-gray-4)];
+}
+
+/* iOS 카드 스타일 */
+.ios-card {
+  @apply bg-white dark:bg-[#2C2C2E] rounded-2xl;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* iOS 입력 필드 */
+.ios-input {
+  @apply px-4 py-3 rounded-xl bg-[var(--ios-gray-6)] dark:bg-[var(--ios-gray-5)];
+  @apply border-0 outline-none;
+  @apply focus:ring-2 focus:ring-[var(--ios-blue)] focus:ring-[var(--ios-blue)]/50;
+  @apply placeholder:text-[var(--ios-gray-2)];
+}
+
+/* iOS 블러 효과 */
+.ios-blur {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* iOS 리스트 아이템 */
+.ios-list-item {
+  @apply px-4 py-3 flex items-center gap-3 transition-colors duration-150;
+  @apply active:bg-[var(--ios-gray-5)] dark:active:bg-[var(--ios-gray-4)];
+}
+
+/* iOS 세그먼트 컨트롤 */
+.ios-segment {
+  @apply bg-[var(--ios-gray-5)] dark:bg-[var(--ios-gray-4)] rounded-lg p-1;
+}
+
+.ios-segment-btn {
+  @apply px-4 py-1.5 rounded-md text-sm font-medium transition-all duration-200;
+}
+
+.ios-segment-btn-active {
+  @apply bg-white dark:bg-[var(--ios-gray-3)] shadow-sm;
+}
